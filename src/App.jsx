@@ -32,6 +32,7 @@ const Obstruccion = lazy(() => import('./components/Obstruccion.jsx'))
 const Denuncia = lazy(() => import('./components/Denuncia.jsx'))
 const AnalizadorTacografo = lazy(() => import('./components/AnalizadorTacografo.jsx'))
 const DietasJornada = lazy(() => import('./components/DietasJornada.jsx'))
+const RegistroRetributivo = lazy(() => import('./components/RegistroRetributivo.jsx'))
 
 function useRutaHash() {
   const [ruta, setRuta] = useState(() => window.location.hash)
@@ -121,6 +122,13 @@ export default function App() {
     return (
       <Suspense fallback={<Cargando />}>
         <DietasJornada />
+      </Suspense>
+    )
+  }
+  if (ruta.startsWith('#/registro-retributivo')) {
+    return (
+      <Suspense fallback={<Cargando />}>
+        <RegistroRetributivo />
       </Suspense>
     )
   }

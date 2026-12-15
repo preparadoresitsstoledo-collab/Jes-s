@@ -3632,3 +3632,193 @@ select.chip {
 .dietas__avanzado input[type='password'] {
   max-width: 220px;
 }
+
+/* ───────────────────────── Registro retributivo ───────────────────────── */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.registro__descarga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding: 22px 24px;
+  background: var(--blanco);
+  border: 2px solid var(--acento);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-sm);
+}
+.registro__descarga > div {
+  flex: 1 1 420px;
+}
+.registro__descarga h2 {
+  font-size: 1.3rem;
+  margin: 6px 0 8px;
+}
+.registro__descarga p {
+  margin: 0;
+  color: var(--gris-700);
+}
+.registro__btn-descarga {
+  white-space: nowrap;
+  font-size: 1.05rem;
+}
+.registro__importancia {
+  margin-top: 32px;
+}
+.registro__importancia > h2,
+.registro__titulo-calc {
+  font-size: 1.5rem;
+  margin: 0 0 10px;
+  color: var(--azul-900);
+}
+.registro__titulo-calc {
+  margin-top: 40px;
+}
+.registro__intro {
+  max-width: 820px;
+  color: var(--gris-700);
+  margin: 0 0 18px;
+}
+.registro__tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.registro__tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--gris-300);
+  border-radius: var(--radio-sm);
+  padding: 14px 16px;
+}
+.registro__tarjeta h3 {
+  font-size: 1.02rem;
+  margin: 0 0 6px;
+  color: var(--azul-700);
+}
+.registro__tarjeta p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--gris-700);
+}
+.registro__columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.registro__recuadro {
+  background: var(--blanco);
+  border: 1px solid var(--azul-700);
+  border-radius: var(--radio-sm);
+  padding: 16px 18px;
+}
+.registro__recuadro h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.registro__recuadro ul {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+.registro__recuadro--oscuro {
+  background: var(--azul-900);
+  color: var(--blanco);
+}
+.registro__recuadro--oscuro h3 {
+  color: var(--acento-claro);
+}
+.registro__nota {
+  font-size: 0.88rem;
+  color: var(--gris-500);
+  margin: 0;
+}
+.registro__frase {
+  font-weight: 700;
+  font-size: 1.08rem;
+  margin: 10px 0 0;
+}
+.registro__grid {
+  margin-top: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.registro__resumen-personas {
+  margin: 0 0 10px;
+  color: var(--gris-500);
+  font-weight: 600;
+}
+.registro__subtitulo {
+  font-size: 1rem;
+  margin: 22px 0 8px;
+}
+.registro__tabla-scroll {
+  position: relative;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.registro__tabla th,
+.registro__tabla td {
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+.registro__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+.registro__filtros select {
+  padding: 6px 8px;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--gris-300);
+}
+.registro__personas {
+  margin-top: 28px;
+}
+.registro__editable {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.registro__editable th,
+.registro__editable td {
+  border: 1px solid var(--gris-100);
+  padding: 3px;
+}
+.registro__editable th {
+  background: var(--gris-100);
+}
+.registro__editable th.registro__extra {
+  background: #e8f0fa;
+}
+.registro__editable input,
+.registro__editable select {
+  width: 100%;
+  min-width: 92px;
+  min-height: 36px;
+  padding: 4px 6px;
+  border: 1px solid var(--gris-300);
+  border-radius: 6px;
+  font: inherit;
+}
+.registro__editable td:first-child input {
+  min-width: 52px;
+}
+.registro__editable th input {
+  font-weight: 600;
+  background: #fffbe6;
+}
+@media print {
+  .registro__tabla th,
+  .registro__tabla td {
+    white-space: normal;
+  }
+}

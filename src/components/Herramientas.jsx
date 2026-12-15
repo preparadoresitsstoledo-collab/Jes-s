@@ -24,7 +24,7 @@ export default function Herramientas() {
         <span className="etiqueta-seccion">Herramientas</span>
         <h2 className="seccion__titulo">Herramientas para inspectores y opositores</h2>
         <p className="seccion__subtitulo">
-          Recursos prácticos gratuitos: calcula indemnizaciones, revisa convenios, prepara informes
+          Recursos prácticos gratuitos: calcula indemnizaciones, el registro retributivo, revisa convenios, prepara informes
           de amianto y pon a prueba tu criterio sancionador.
         </p>
 
@@ -76,6 +76,23 @@ export default function Herramientas() {
               Casos prácticos: tipo, precepto y cuantía (art. 50 en relación con el 40 y 39).
             </span>
             <span className="hub-card__cta">Abrir herramienta →</span>
+          </a>
+          <a className="hub-card" href="#/registro-retributivo">
+            <span className="hub-card__icono" aria-hidden="true">⚖️</span>
+            <strong>Registro retributivo (RDL 39/2026)</strong>
+            <span className="hub-card__desc">
+              Media y mediana por sexo, agrupación y concepto, anual y por hora, con la brecha y el control del
+              art. 28.3 ET. Plantilla Excel descargable.
+            </span>
+            <span className="hub-card__cta">Abrir herramienta →</span>
+          </a>
+          <a className="hub-card" href={'documentos/registro-retributivo-RDL-39-2026.xlsx'} download="Registro_retributivo_adaptado_RDL_39_2026.xlsx">
+            <span className="hub-card__icono" aria-hidden="true">📊</span>
+            <strong>Plantilla Excel del registro retributivo</strong>
+            <span className="hub-card__desc">
+              Descarga gratuita: libro que se calcula solo, para 1.000 personas y 15 agrupaciones.
+            </span>
+            <span className="hub-card__cta">Descargar Excel ⬇</span>
           </a>
           <a className="hub-card" href="#/denuncia">
             <span className="hub-card__icono" aria-hidden="true">📝</span>
