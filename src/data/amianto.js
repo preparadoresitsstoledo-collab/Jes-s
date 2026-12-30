@@ -41,7 +41,7 @@ export const CHECKLIST_AMIANTO = [
       {
         id: 'tipo_material',
         etiqueta: 'Tipo y cantidad de amianto / material (friable o no friable)',
-        claves: ['friable', 'no friable', 'amianto', 'fibrocemento', 'uralita', 'cantidad', 'tipo de material'],
+        claves: ['friable', 'no friable', 'fibrocemento', 'uralita', 'cantidad', 'tipo de material'],
         fundamento: 'Art. 11.2.b) RD 396/2006',
       },
       {

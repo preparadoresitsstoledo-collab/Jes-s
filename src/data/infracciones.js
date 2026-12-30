@@ -24,7 +24,7 @@ export const infracciones = [
     descripcion:
       'Transgresión de la normativa sobre modalidades contractuales y contratos temporales (p. ej. temporalidad en fraude de ley).',
     calificacion: 'grave',
-    sancion: '751 € – 7.500 €',
+    sancion: '1.000 € – 10.000 € por contrato (art. 40.1.c bis LISOS)',
   },
   {
     ref: 'Art. 7.5 LISOS',
@@ -76,7 +76,8 @@ export const infracciones = [
     descripcion:
       'No ingresar en plazo las cuotas o las diferencias de cotización (sin ánimo defraudatorio).',
     calificacion: 'grave',
-    sancion: '3.750 € – 12.000 €',
+    sancion:
+      '50 % – 100 % del importe no ingresado (mínimo 50–65 %, medio 65,01–80 %, máximo 80,01–100 %), art. 40.1.d) LISOS',
   },
   {
     ref: 'Art. 23.1.a LISOS',

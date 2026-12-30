@@ -756,7 +756,7 @@ export default function DietasJornada() {
                 <code>trabajador · mes · tipo de dieta · días · importe por día</code>. Ej.:{' '}
                 <code>Pérez Gómez, Juan · 01/2023 · con pernocta · 20 · 52,50</code>
               </p>
-              <textarea className="analizador__texto" rows={4} value={textoDietas} onChange={(e) => setTextoDietas(e.target.value)} placeholder="Pega aquí las líneas de dietas…" />
+              <textarea className="analizador__texto" aria-label="Líneas de dietas" rows={4} value={textoDietas} onChange={(e) => setTextoDietas(e.target.value)} placeholder="Pega aquí las líneas de dietas…" />
               <div className="analizador__acciones">
                 <button className="btn--secundario" disabled={!textoDietas.trim()} onClick={importarDietas}>
                   Importar dietas
@@ -771,7 +771,7 @@ export default function DietasJornada() {
                 mes con las columnas:{' '}
                 <code>NAF · Número identificativo · Trabajador · CTO · CTP · GR · EPI/CNAE · Ocupación · Periodo (MM/AAAA) · Días desde · Días hasta · Total días · TRL · C_COM · AT EP · HEFM · HER</code>
               </p>
-              <textarea className="analizador__texto" rows={4} value={textoRNT} onChange={(e) => setTextoRNT(e.target.value)} placeholder="Pega aquí las bases cotizadas…" />
+              <textarea className="analizador__texto" aria-label="Bases cotizadas" rows={4} value={textoRNT} onChange={(e) => setTextoRNT(e.target.value)} placeholder="Pega aquí las bases cotizadas…" />
               <div className="analizador__acciones">
                 <button className="btn--secundario" disabled={!textoRNT.trim()} onClick={importarRNT}>
                   Importar bases cotizadas
@@ -1214,44 +1214,44 @@ function Trabajador({ t, cfg, conv, avanzado, periodoValido, abierto, onToggle, 
         <div className="dietas__detalle">
           <div className="tacografo__parametros">
             <div className="campo">
-              <label>Nombre</label>
-              <input value={t.nombre} onChange={(e) => onCambio({ nombre: e.target.value })} />
+              <label htmlFor="dietasjornada-1">Nombre</label>
+              <input id="dietasjornada-1" value={t.nombre} onChange={(e) => onCambio({ nombre: e.target.value })} />
             </div>
             <div className="campo">
-              <label>DNI/NIE (opcional)</label>
-              <input value={t.dni} onChange={(e) => onCambio({ dni: e.target.value })} />
+              <label htmlFor="dietasjornada-2">DNI/NIE (opcional)</label>
+              <input id="dietasjornada-2" value={t.dni} onChange={(e) => onCambio({ dni: e.target.value })} />
             </div>
             <div className="campo">
-              <label>NAF (opcional)</label>
-              <input value={t.naf || ''} onChange={(e) => onCambio({ naf: e.target.value })} />
+              <label htmlFor="dietasjornada-3">NAF (opcional)</label>
+              <input id="dietasjornada-3" value={t.naf || ''} onChange={(e) => onCambio({ naf: e.target.value })} />
             </div>
             {conv && (
               <>
                 <div className="campo">
-                  <label>Categoría (convenio)</label>
-                  <select className="tacografo__select" value={t.categoria || cfg.categoria || conv.categoriaPorDefecto} onChange={(e) => onCambio({ categoria: e.target.value })}>
+                  <label htmlFor="dietasjornada-4">Categoría (convenio)</label>
+                  <select id="dietasjornada-4" className="tacografo__select" value={t.categoria || cfg.categoria || conv.categoriaPorDefecto} onChange={(e) => onCambio({ categoria: e.target.value })}>
                     {Object.keys(conv.categorias).map((k) => (
                       <option key={k}>{k}</option>
                     ))}
                   </select>
                 </div>
                 <div className="campo">
-                  <label>Antigüedad: bienios (0-2)</label>
-                  <input inputMode="numeric" value={t.bienios} onChange={(e) => onCambio({ bienios: e.target.value })} />
+                  <label htmlFor="dietasjornada-5">Antigüedad: bienios (0-2)</label>
+                  <input id="dietasjornada-5" inputMode="numeric" value={t.bienios} onChange={(e) => onCambio({ bienios: e.target.value })} />
                 </div>
                 <div className="campo">
-                  <label>Antigüedad: quinquenios (0-3)</label>
-                  <input inputMode="numeric" value={t.quinquenios} onChange={(e) => onCambio({ quinquenios: e.target.value })} />
+                  <label htmlFor="dietasjornada-6">Antigüedad: quinquenios (0-3)</label>
+                  <input id="dietasjornada-6" inputMode="numeric" value={t.quinquenios} onChange={(e) => onCambio({ quinquenios: e.target.value })} />
                 </div>
               </>
             )}
             <div className="campo">
-              <label>Alta (si es posterior al inicio)</label>
-              <input type="date" value={t.alta} onChange={(e) => onCambio({ alta: e.target.value })} />
+              <label htmlFor="dietasjornada-7">Alta (si es posterior al inicio)</label>
+              <input id="dietasjornada-7" type="date" value={t.alta} onChange={(e) => onCambio({ alta: e.target.value })} />
             </div>
             <div className="campo">
-              <label>Baja (si es anterior al fin)</label>
-              <input type="date" value={t.baja} onChange={(e) => onCambio({ baja: e.target.value })} />
+              <label htmlFor="dietasjornada-8">Baja (si es anterior al fin)</label>
+              <input id="dietasjornada-8" type="date" value={t.baja} onChange={(e) => onCambio({ baja: e.target.value })} />
             </div>
           </div>
 
@@ -1306,8 +1306,9 @@ function Trabajador({ t, cfg, conv, avanzado, periodoValido, abierto, onToggle, 
                 ['trl', 'TRL'],
               ].map(([k, etiqueta]) => (
                 <div className="campo" key={k}>
-                  <label>{etiqueta}</label>
+                  <label htmlFor={`dietas-afiliacion-${k}`}>{etiqueta}</label>
                   <input
+                    id={`dietas-afiliacion-${k}`}
                     value={t.afiliacion?.[k] || ''}
                     onChange={(e) => onCambio((x) => ({ afiliacion: { ...(x.afiliacion || {}), [k]: e.target.value } }))}
                   />

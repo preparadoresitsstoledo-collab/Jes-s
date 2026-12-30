@@ -59,6 +59,8 @@ export default function Footer() {
         <div className="footer__legal">
           © {año} {marca.nombre}. Todos los derechos reservados. · Las estadísticas mostradas
           proceden de las publicaciones oficiales del BOE.
+          <br />
+          <a href="#/legal">Aviso legal, privacidad y cookies</a>
           <ContadorVisitas />
         </div>
       </div>

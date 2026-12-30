@@ -7,6 +7,8 @@ Options -Indexes
 # Forzar HTTPS y el dominio sin «www»
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Formulario PHP antiguo, ya sin uso: responde «410 Gone» aunque el archivo siga en el servidor
+  RewriteRule ^contacto\.php$ - [G,L]
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://preparadoritsstoledo.es%{REQUEST_URI} [L,R=301]
@@ -14,18 +16,21 @@ Options -Indexes
   RewriteRule ^ https://preparadoritsstoledo.es%{REQUEST_URI} [L,R=301]
 </IfModule>
 
-# Cabeceras de seguridad
+# Cabeceras de seguridad. Se usa «Header set» (sin «always») porque el servidor de
+# Axarnet no hacía llegar las definidas con «always».
 <IfModule mod_headers.c>
   # El navegador usará siempre HTTPS durante 6 meses
-  Header always set Strict-Transport-Security "max-age=15552000"
+  Header set Strict-Transport-Security "max-age=15552000"
+  # Solo se ejecuta código propio y de los servicios que usa la web (ver también vite.config.js)
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://platform.twitter.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://platform.twitter.com; img-src 'self' data: blob: https://*.twimg.com https://platform.twitter.com https://syndication.twitter.com; font-src 'self' data:; connect-src 'self' blob: data: https://formsubmit.co https://abacus.jasoncameron.dev https://cdn.jsdelivr.net https://syndication.twitter.com; worker-src 'self' blob:; frame-src https://www.youtube-nocookie.com https://platform.twitter.com https://syndication.twitter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
   # No interpretar archivos con un tipo distinto al declarado
-  Header always set X-Content-Type-Options "nosniff"
+  Header set X-Content-Type-Options "nosniff"
   # Impedir que otras webs incrusten la página (clickjacking)
-  Header always set X-Frame-Options "SAMEORIGIN"
+  Header set X-Frame-Options "SAMEORIGIN"
   # No enviar la dirección completa al salir a otras webs
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
   # La web no usa cámara, micrófono ni ubicación
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 
   # index.html sin caché, para que las actualizaciones se vean al momento
   # (los archivos de assets/ se cachean un año: ver assets/.htaccess)

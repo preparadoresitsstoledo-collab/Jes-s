@@ -69,8 +69,14 @@ export function analizarConvenio(texto, opciones = {}) {
   const avisos = []
 
   // Marca un punto del cuadro (no sobreescribe una marca previa más fuerte).
+  // Una simple mención («⚠️ Revisar: …») no es una vulneración: queda «Por revisar».
   const marcar = (id, estado, nota) => {
-    sugerencias[id] = { estado, nota }
+    const mencion = nota.startsWith('⚠️ Revisar: ')
+    const texto = mencion ? nota.slice('⚠️ Revisar: '.length) : nota
+    sugerencias[id] = {
+      estado: mencion ? 'revisar' : estado,
+      nota: texto.charAt(0).toUpperCase() + texto.slice(1),
+    }
   }
   const avisar = (tipo, texto) => avisos.push({ tipo, texto })
 
@@ -117,10 +123,10 @@ export function analizarConvenio(texto, opciones = {}) {
   ) {
     marcar(
       'jubilacion_forzosa',
-      'vulneracion',
+      'revisar',
       'Se detecta una cláusula de jubilación forzosa/obligatoria por edad. Solo es válida si cumple ' +
         'los requisitos de la DA 10ª ET (derecho al 100 % de la pensión y compromiso de relevo ' +
-        'generacional mediante contratación indefinida y a tiempo completo). Revisar su validez.',
+        'generacional mediante contratación indefinida y a tiempo completo, o la excepción de su apartado 2). Revisar su validez.',
     )
   }
 
@@ -139,7 +145,7 @@ export function analizarConvenio(texto, opciones = {}) {
     if (/(limit|hasta el 31|no podr[aá]n disfrutar|caducar)/.test(norm)) {
       marcar(
         'vacaciones_it',
-        'vulneracion',
+        'revisar',
         'Se regulan las vacaciones coincidentes con IT por embarazo, parto, lactancia o maternidad ' +
           'limitando el tiempo de disfrute, sin recoger lo previsto en el art. 38.3 ET (derecho a ' +
           'disfrutarlas en fecha distinta aunque haya terminado el año natural).',
@@ -306,7 +312,7 @@ export function analizarConvenio(texto, opciones = {}) {
     } else {
       marcar(
         'lactancia_acumulacion',
-        'vulneracion',
+        'revisar',
         'Se acuerda la acumulación de la lactancia pero no se aprecia el número concreto de días.',
       )
     }
@@ -341,7 +347,7 @@ export function analizarConvenio(texto, opciones = {}) {
       )
       marcar(
         'retrib_c',
-        'vulneracion',
+        'revisar',
         `Posible salario inferior al SMI (${smiMensual.toLocaleString('es-ES')} €/mes). Importe detectado: ${minMensual.toLocaleString('es-ES')} €.`,
       )
     }

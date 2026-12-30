@@ -1,9 +1,11 @@
-import { useState } from 'react'
-import { marca } from '../data/sitio.js'
+import { useRef, useState } from 'react'
+import { marca, preparador } from '../data/sitio.js'
 
 export default function Contacto() {
   const [form, setForm] = useState({ nombre: '', email: '', mensaje: '', website: '' })
   const [estado, setEstado] = useState('idle') // idle | enviando | ok | error
+
+  const abiertoEn = useRef(Date.now())
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -12,6 +14,11 @@ export default function Contacto() {
   // ninguna app: el correo se manda en segundo plano.
   const onSubmit = async (e) => {
     e.preventDefault()
+    // Filtro antispam: campo trampa relleno o envío en menos de 3 segundos (un robot)
+    if (form.website || Date.now() - abiertoEn.current < 3000) {
+      setEstado('error')
+      return
+    }
     setEstado('enviando')
     try {
       const resp = await fetch('https://formsubmit.co/ajax/45b42e56f8d27d27eb7a8a31303bef84', {
@@ -132,6 +139,8 @@ export default function Contacto() {
               id="nombre"
               name="nombre"
               type="text"
+              autoComplete="name"
+              maxLength={120}
               value={form.nombre}
               onChange={onChange}
               required
@@ -142,6 +151,8 @@ export default function Contacto() {
               id="email"
               name="email"
               type="email"
+              autoComplete="email"
+              maxLength={160}
               value={form.email}
               onChange={onChange}
               required
@@ -151,6 +162,7 @@ export default function Contacto() {
             <textarea
               id="mensaje"
               name="mensaje"
+              maxLength={3000}
               value={form.mensaje}
               onChange={onChange}
               placeholder="Cuéntame en qué punto de la preparación estás y qué necesitas."
@@ -170,6 +182,12 @@ export default function Contacto() {
                 onChange={onChange}
               />
             </div>
+
+            <p className="form__privacidad">
+              Responsable: {preparador.nombre}. Usaré tus datos solo para responder a tu consulta. El mensaje se envía a
+              través de FormSubmit, un servicio externo. Puedes acceder a tus datos, rectificarlos o suprimirlos. No
+              incluyas datos sensibles. <a href="#/legal">Más información sobre privacidad</a>.
+            </p>
 
             <button className="btn btn--primario" type="submit" disabled={estado === 'enviando'}>
               {estado === 'enviando' ? 'Enviando…' : 'Enviar solicitud'}

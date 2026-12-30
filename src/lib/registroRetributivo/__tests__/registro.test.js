@@ -47,6 +47,10 @@ test('normalización de sexo e importes', () => {
   assert.equal(normalizarSexo('x'), '')
   assert.equal(aNumero('1.234,56'), 1234.56)
   assert.equal(aNumero('1234.5'), 1234.5)
+  assert.equal(aNumero('22.000'), 22000)
+  assert.equal(aNumero('1.250.000'), 1250000)
+  assert.equal(aNumero('52.50'), 52.5)
+  assert.equal(aNumero('0.500'), 0.5)
   assert.equal(aNumero(''), 0)
 })
 

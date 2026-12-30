@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { marca } from '../data/sitio.js'
 
 /**
+ * Solo se conecta con X cuando la persona lo pide.
+ *
  * Muestra la línea de tiempo de X (Twitter) del preparador, que se actualiza
  * automáticamente con lo que se publique en la cuenta.
  *
@@ -11,9 +13,10 @@ import { marca } from '../data/sitio.js'
  */
 export default function Actualidad() {
   const ref = useRef(null)
+  const [ver, setVer] = useState(false)
 
   useEffect(() => {
-    if (!marca.x) return
+    if (!marca.x || !ver) return
     const id = 'twitter-wjs'
     const cargar = () => window.twttr?.widgets?.load(ref.current)
 
@@ -27,7 +30,7 @@ export default function Actualidad() {
     s.src = 'https://platform.twitter.com/widgets.js'
     s.onload = cargar
     document.body.appendChild(s)
-  }, [])
+  }, [ver])
 
   if (!marca.x) return null
 
@@ -37,11 +40,17 @@ export default function Actualidad() {
         <span className="etiqueta-seccion">En directo</span>
         <h2 className="seccion__titulo">Actualidad</h2>
         <p className="seccion__subtitulo">
-          Últimas publicaciones de {marca.xUsuario} en X. Se actualiza automáticamente.
+          Últimas publicaciones de {marca.xUsuario} en X.
         </p>
 
         <div className="actualidad" ref={ref}>
-          <a
+          {!ver && (
+            <button type="button" className="contenido-externo contenido-externo--claro" onClick={() => setVer(true)}>
+              <strong>Mostrar las publicaciones aquí</strong>
+              <span>Al pulsar se cargan desde X, que puede usar cookies.</span>
+            </button>
+          )}
+          {ver && <a
             className="twitter-timeline"
             data-height="600"
             data-theme="light"
@@ -49,7 +58,7 @@ export default function Actualidad() {
             href={marca.x}
           >
             Publicaciones de {marca.xUsuario}
-          </a>
+          </a>}
           <p className="actualidad__fallback">
             <a href={marca.x} target="_blank" rel="noopener noreferrer">
               Ver perfil en X ({marca.xUsuario}) ↗

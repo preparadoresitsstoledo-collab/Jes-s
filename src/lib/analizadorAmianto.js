@@ -1,5 +1,5 @@
 // Detección automática para el control del plan de trabajo con amianto.
-// Marca cada punto como "Consta" si encuentra sus palabras clave, o "No consta"
+// Marca cada punto como "Revisar" si encuentra sus palabras clave, o "No consta"
 // si no aparece ninguna. Es una ayuda; el técnico debe confirmar.
 
 import { TODOS_AMIANTO } from '../data/amianto.js'
@@ -27,7 +27,7 @@ export function analizarPlanAmianto(texto) {
   for (const item of TODOS_AMIANTO) {
     const encontrada = item.claves.find((c) => norm.includes(normalizar(c)))
     if (encontrada) {
-      sugerencias[item.id] = { estado: 'conforme', nota: `Consta en el plan (referencia detectada: “${encontrada}”).` }
+      sugerencias[item.id] = { estado: 'revisar', nota: `Se menciona “${encontrada}”. Comprueba que el contenido es suficiente.` }
     } else {
       sugerencias[item.id] = {
         estado: 'no_consta',

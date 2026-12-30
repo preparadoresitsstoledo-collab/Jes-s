@@ -34,6 +34,8 @@ const AnalizadorTacografo = lazy(() => import('./components/AnalizadorTacografo.
 const DietasJornada = lazy(() => import('./components/DietasJornada.jsx'))
 const RegistroRetributivo = lazy(() => import('./components/RegistroRetributivo.jsx'))
 
+const Legal = lazy(() => import('./components/Legal.jsx'))
+
 function useRutaHash() {
   const [ruta, setRuta] = useState(() => window.location.hash)
   useEffect(() => {
@@ -129,6 +131,13 @@ export default function App() {
     return (
       <Suspense fallback={<Cargando />}>
         <RegistroRetributivo />
+      </Suspense>
+    )
+  }
+  if (ruta.startsWith('#/legal')) {
+    return (
+      <Suspense fallback={<Cargando />}>
+        <Legal />
       </Suspense>
     )
   }

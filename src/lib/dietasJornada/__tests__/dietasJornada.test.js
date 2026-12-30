@@ -123,6 +123,10 @@ test('importa dietas pegadas desde Excel (tabuladores) o CSV', () => {
   assert.equal(tipoDesdeTexto('Dieta completa (comida, cena y pernocta)'), 'nacional_con')
   assert.equal(mesDesdeTexto('2025-10'), '2025-10')
   assert.equal(aNumero('1.234,56'), 1234.56)
+  assert.equal(aNumero('22.000'), 22000)
+  assert.equal(aNumero('1.250.000'), 1250000)
+  assert.equal(aNumero('52.50'), 52.5)
+  assert.equal(aNumero('0.500'), 0.5)
 })
 
 test('genera el informe de posibles incumplimientos', () => {

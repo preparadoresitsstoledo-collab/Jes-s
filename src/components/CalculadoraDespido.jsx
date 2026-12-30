@@ -61,16 +61,16 @@ export default function CalculadoraDespido() {
           <h2>Datos</h2>
 
           <div className="campo">
-            <label>Relación laboral</label>
-            <select value={datos.relacion} onChange={(e) => cambiarRelacion(e.target.value)}>
+            <label htmlFor="calculadoradespido-1">Relación laboral</label>
+            <select id="calculadoradespido-1" value={datos.relacion} onChange={(e) => cambiarRelacion(e.target.value)}>
               {RELACIONES.map((r) => (
                 <option key={r.id} value={r.id}>{r.nombre}</option>
               ))}
             </select>
           </div>
           <div className="campo">
-            <label>Causa de extinción</label>
-            <select value={datos.causa} onChange={(e) => set('causa', e.target.value)}>
+            <label htmlFor="calculadoradespido-2">Causa de extinción</label>
+            <select id="calculadoradespido-2" value={datos.causa} onChange={(e) => set('causa', e.target.value)}>
               {relacionSel.causas.map((c) => (
                 <option key={c.id} value={c.id}>{c.nombre}</option>
               ))}
@@ -80,18 +80,18 @@ export default function CalculadoraDespido() {
 
           <div className="campo-fila">
             <div className="campo">
-              <label>Fecha de inicio (alta)</label>
-              <input type="date" value={datos.inicio} onChange={(e) => set('inicio', e.target.value)} />
+              <label htmlFor="calculadoradespido-3">Fecha de inicio (alta)</label>
+              <input id="calculadoradespido-3" type="date" value={datos.inicio} onChange={(e) => set('inicio', e.target.value)} />
             </div>
             <div className="campo">
-              <label>Fecha de la extinción</label>
-              <input type="date" value={datos.fin} onChange={(e) => set('fin', e.target.value)} />
+              <label htmlFor="calculadoradespido-4">Fecha de la extinción</label>
+              <input id="calculadoradespido-4" type="date" value={datos.fin} onChange={(e) => set('fin', e.target.value)} />
             </div>
           </div>
           <div className="campo-fila">
             <div className="campo">
-              <label>Salario bruto (€)</label>
-              <input
+              <label htmlFor="calculadoradespido-5">Salario bruto (€)</label>
+              <input id="calculadoradespido-5"
                 type="number"
                 value={datos.salario}
                 onChange={(e) => set('salario', e.target.value)}
@@ -99,8 +99,8 @@ export default function CalculadoraDespido() {
               />
             </div>
             <div className="campo">
-              <label>Unidad del salario</label>
-              <select value={datos.unidad} onChange={(e) => set('unidad', e.target.value)}>
+              <label htmlFor="calculadoradespido-6">Unidad del salario</label>
+              <select id="calculadoradespido-6" value={datos.unidad} onChange={(e) => set('unidad', e.target.value)}>
                 {UNIDADES.map((u) => (
                   <option key={u.k} value={u.k}>{u.label}</option>
                 ))}
@@ -109,6 +109,8 @@ export default function CalculadoraDespido() {
           </div>
           <p className="campo__ayuda">
             El salario diario regulador se obtiene según la unidad elegida (mensual × 12 ÷ 365; anual ÷ 365).
+            En el salario mensual incluye la parte proporcional de las pagas extra. Donde la ley ordena prorratear por
+            meses, la fracción de mes cuenta como mes completo.
           </p>
           <div className="analizador__acciones">
             <button className="btn btn--primario" onClick={calcular}>Calcular indemnización</button>

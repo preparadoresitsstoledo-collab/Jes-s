@@ -97,47 +97,47 @@ export default function Denuncia() {
         <section className="analizador__panel no-impresion">
           <h2>1 · Tus datos (denunciante)</h2>
           <div className="campo">
-            <label>Nombre y apellidos</label>
-            <input value={d.denNombre} onChange={(e) => set('denNombre', e.target.value)} placeholder="Nombre y apellidos" />
+            <label htmlFor="denuncia-1">Nombre y apellidos</label>
+            <input id="denuncia-1" value={d.denNombre} onChange={(e) => set('denNombre', e.target.value)} placeholder="Nombre y apellidos" />
           </div>
           <div className="campo-fila">
             <div className="campo">
-              <label>DNI / NIE</label>
-              <input value={d.denDoc} onChange={(e) => set('denDoc', e.target.value)} placeholder="00000000A" />
+              <label htmlFor="denuncia-2">DNI / NIE</label>
+              <input id="denuncia-2" value={d.denDoc} onChange={(e) => set('denDoc', e.target.value)} placeholder="00000000A" />
             </div>
             <div className="campo">
-              <label>Teléfono o correo</label>
-              <input value={d.denContacto} onChange={(e) => set('denContacto', e.target.value)} placeholder="Para notificaciones" />
+              <label htmlFor="denuncia-3">Teléfono o correo</label>
+              <input id="denuncia-3" value={d.denContacto} onChange={(e) => set('denContacto', e.target.value)} placeholder="Para notificaciones" />
             </div>
           </div>
           <div className="campo">
-            <label>Domicilio</label>
-            <input value={d.denDomicilio} onChange={(e) => set('denDomicilio', e.target.value)} placeholder="Domicilio a efectos de notificaciones" />
+            <label htmlFor="denuncia-4">Domicilio</label>
+            <input id="denuncia-4" value={d.denDomicilio} onChange={(e) => set('denDomicilio', e.target.value)} placeholder="Domicilio a efectos de notificaciones" />
           </div>
 
           <h2>2 · Empresa denunciada</h2>
           <div className="campo-fila">
             <div className="campo">
-              <label>Nombre / razón social</label>
-              <input value={d.empNombre} onChange={(e) => set('empNombre', e.target.value)} placeholder="Empresa S.L." />
+              <label htmlFor="denuncia-5">Nombre / razón social</label>
+              <input id="denuncia-5" value={d.empNombre} onChange={(e) => set('empNombre', e.target.value)} placeholder="Empresa S.L." />
             </div>
             <div className="campo">
-              <label>CIF / NIF</label>
-              <input value={d.empCif} onChange={(e) => set('empCif', e.target.value)} placeholder="B00000000" />
+              <label htmlFor="denuncia-6">CIF / NIF</label>
+              <input id="denuncia-6" value={d.empCif} onChange={(e) => set('empCif', e.target.value)} placeholder="B00000000" />
             </div>
           </div>
           <div className="campo">
-            <label>Centro de trabajo (dirección)</label>
-            <input value={d.empCentro} onChange={(e) => set('empCentro', e.target.value)} placeholder="Calle, nº, localidad" />
+            <label htmlFor="denuncia-7">Centro de trabajo (dirección)</label>
+            <input id="denuncia-7" value={d.empCentro} onChange={(e) => set('empCentro', e.target.value)} placeholder="Calle, nº, localidad" />
           </div>
           <div className="campo-fila">
             <div className="campo">
-              <label>Actividad</label>
-              <input value={d.empActividad} onChange={(e) => set('empActividad', e.target.value)} placeholder="Hostelería, construcción…" />
+              <label htmlFor="denuncia-8">Actividad</label>
+              <input id="denuncia-8" value={d.empActividad} onChange={(e) => set('empActividad', e.target.value)} placeholder="Hostelería, construcción…" />
             </div>
             <div className="campo">
-              <label>Provincia</label>
-              <input value={d.provincia} onChange={(e) => set('provincia', e.target.value)} placeholder="Toledo" />
+              <label htmlFor="denuncia-9">Provincia</label>
+              <input id="denuncia-9" value={d.provincia} onChange={(e) => set('provincia', e.target.value)} placeholder="Toledo" />
             </div>
           </div>
 
@@ -155,18 +155,18 @@ export default function Denuncia() {
           </div>
 
           <div className="campo">
-            <label>Cuéntalo con tus palabras</label>
-            <textarea rows={4} value={d.relato} onChange={(e) => set('relato', e.target.value)}
+            <label htmlFor="denuncia-10">Cuéntalo con tus palabras</label>
+            <textarea id="denuncia-10" rows={4} value={d.relato} onChange={(e) => set('relato', e.target.value)}
               placeholder="Qué pasa, desde cuándo, cuántas personas afectadas, cómo lo sabes…" />
           </div>
           <div className="campo-fila">
             <div className="campo">
-              <label>Fecha(s) y lugar de los hechos</label>
-              <input value={d.fechaLugar} onChange={(e) => set('fechaLugar', e.target.value)} placeholder="Desde marzo de 2026, en el centro de…" />
+              <label htmlFor="denuncia-11">Fecha(s) y lugar de los hechos</label>
+              <input id="denuncia-11" value={d.fechaLugar} onChange={(e) => set('fechaLugar', e.target.value)} placeholder="Desde marzo de 2026, en el centro de…" />
             </div>
             <div className="campo">
-              <label>Lugar de la firma</label>
-              <input value={d.lugarFirma} onChange={(e) => set('lugarFirma', e.target.value)} placeholder="Toledo" />
+              <label htmlFor="denuncia-12">Lugar de la firma</label>
+              <input id="denuncia-12" value={d.lugarFirma} onChange={(e) => set('lugarFirma', e.target.value)} placeholder="Toledo" />
             </div>
           </div>
 

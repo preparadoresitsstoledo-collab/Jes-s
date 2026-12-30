@@ -81,17 +81,17 @@ export default function PlanesAmianto() {
         <section className="analizador__panel no-impresion">
           <h2>1. Datos</h2>
           <div className="campo">
-            <label>Identificación del plan / empresa</label>
-            <input type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Plan de trabajo de…" />
+            <label htmlFor="planesamianto-1">Identificación del plan / empresa</label>
+            <input id="planesamianto-1" type="text" value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Plan de trabajo de…" />
           </div>
           <div className="campo-fila">
             <div className="campo">
-              <label>Fecha</label>
-              <input type="text" value={fecha} onChange={(e) => setFecha(e.target.value)} />
+              <label htmlFor="planesamianto-2">Fecha</label>
+              <input id="planesamianto-2" type="text" value={fecha} onChange={(e) => setFecha(e.target.value)} />
             </div>
             <div className="campo">
-              <label>Técnico/a firmante</label>
-              <input type="text" value={tecnico} onChange={(e) => setTecnico(e.target.value)} placeholder="Nombre" />
+              <label htmlFor="planesamianto-3">Técnico/a firmante</label>
+              <input id="planesamianto-3" type="text" value={tecnico} onChange={(e) => setTecnico(e.target.value)} placeholder="Nombre" />
             </div>
           </div>
 
@@ -108,6 +108,7 @@ export default function PlanesAmianto() {
           </div>
           <textarea
             className="analizador__texto"
+            aria-label="Texto del plan de trabajo"
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             placeholder="Pega aquí el contenido del plan de trabajo con amianto…"
@@ -139,6 +140,7 @@ export default function PlanesAmianto() {
                     </div>
                     <div className="cuadro__controles">
                       <select
+                        aria-label={`Valoración: ${it.etiqueta}`}
                         className={`chip chip--${ESTADOS_AMIANTO[estado].color}`}
                         value={estado}
                         onChange={(e) => setEstados((p) => ({ ...p, [it.id]: e.target.value }))}
@@ -150,6 +152,7 @@ export default function PlanesAmianto() {
                       <input
                         type="text"
                         className="cuadro__nota"
+                        aria-label={`Observación: ${it.etiqueta}`}
                         placeholder="Observación…"
                         value={notas[it.id] || ''}
                         onChange={(e) => setNotas((p) => ({ ...p, [it.id]: e.target.value }))}

@@ -2735,7 +2735,7 @@ table.convocatorias tbody tr.fila-destacada td:first-child {
 
 @media (max-width: 980px) {
   .analizador__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2761,7 +2761,8 @@ table.convocatorias tbody tr.fila-destacada td:first-child {
 .campo {
   margin-bottom: 12px;
 }
-.campo label {
+.campo label,
+.campo__titulo {
   display: block;
   font-weight: 600;
   font-size: 0.85rem;
@@ -2781,7 +2782,7 @@ table.convocatorias tbody tr.fila-destacada td:first-child {
 }
 .campo-fila {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
   gap: 12px;
 }
 .campo__ayuda {
@@ -3821,4 +3822,44 @@ select.chip {
   .registro__tabla td {
     white-space: normal;
   }
+}
+
+/* Vídeo y publicaciones externas: solo se cargan al pulsar */
+.contenido-externo {
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border: 0;
+  background: var(--azul-900);
+  color: var(--blanco);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.contenido-externo strong { font-size: 1.05rem; }
+.contenido-externo span { font-size: 0.85rem; opacity: 0.85; }
+.contenido-externo:focus-visible { outline: 3px solid var(--acento); outline-offset: -5px; }
+.contenido-externo--claro {
+  background: var(--gris-50);
+  color: var(--azul-900);
+  border-radius: var(--radio-sm);
+}
+.form__privacidad { font-size: 0.82rem; color: var(--gris-500); margin: 4px 0 14px; }
+.legal { max-width: 760px; padding-top: 32px; padding-bottom: 56px; }
+.legal h2 { font-size: 1.3rem; margin: 34px 0 10px; }
+.legal h3 { font-size: 1rem; margin: 20px 0 6px; }
+.legal p, .legal li { line-height: 1.65; }
+.documento__tabla { overflow-wrap: anywhere; }
+.campo,
+.cuadro__seccion { min-width: 0; }
+.campo select { max-width: 100%; }
+@media (max-width: 480px) {
+  .cuadro__item-cab,
+  .cuadro__controles { flex-wrap: wrap; }
 }

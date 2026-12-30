@@ -20,7 +20,7 @@ const eur = (n) => n.toLocaleString('es-ES') + ' €'
 
 export const marcoSanciones = {
   cuotas:
-    'En las infracciones por cuotas (falta de ingreso, diferencias de cotización) la multa NO es una cantidad fija: es un PORCENTAJE del importe no ingresado (cuotas + recargos, intereses y costas), conforme al art. 40.1.d) LISOS. El grado depende de la cuantía no ingresada: mínimo si no supera 10.000 €, medio entre 10.001 y 25.000 €, y máximo por encima de 25.000 €.',
+    'En las infracciones por cuotas (falta de ingreso, diferencias de cotización) la multa NO es una cantidad fija: es un PORCENTAJE del importe no ingresado (cuotas + recargos, intereses y costas), conforme al art. 40.1.d) LISOS. El grado depende (art. 39.2) de la cuantía no ingresada: mínimo si no supera 10.000 €, medio entre 10.001 y 25.000 €, y máximo por encima de 25.000 €. Con ocultación o falsedad de datos se impone siempre el grado máximo, cualquiera que sea la cantidad.',
   bandasGrave: [
     'GRAVE (art. 22.3): mínimo 50–65 %, medio 65,01–80 %, máximo 80,01–100 % del importe.',
   ],
@@ -185,10 +185,10 @@ export const casosSanciones = [
     ],
     correcta: 'b',
     precepto:
-      'Art. 36.1 y 4 de la LO 4/2000 (LOEX) y arts. 63.1 y 64.1 del RD 557/2011. Una infracción por cada trabajador extranjero.',
+      'Art. 36.1 y 4 de la LO 4/2000 (LOEX) y arts. 73.1 y 74.1 del RD 1155/2024. Una infracción por cada trabajador extranjero.',
     calificacion: 'MUY GRAVE — art. 54.1.d) LO 4/2000 (LOEX), no la LISOS.',
     tipificacion:
-      'Art. 55.1.c) LOEX y art. 254.4.c) RD 557/2011: grado mínimo 10.001 € por trabajador. Se gradúa solo por los criterios del art. 55.3 y 4 LOEX (culpabilidad, daño/riesgo, capacidad económica); NO se aplican las agravantes de la TRLISOS.',
+      'Art. 55.1.c) LOEX y art. 254.4.c) RD 1155/2024: grado mínimo 10.001 € por trabajador. Se gradúa solo por los criterios del art. 55.3 y 4 LOEX (culpabilidad, daño/riesgo, capacidad económica); NO se aplican las agravantes de la TRLISOS.',
     cuantia: `${eur(10001)} por cada trabajador (grado mínimo), MÁS el incremento del art. 48 de la Ley 62/2003: se añade la cuantía de las cuotas de Seguridad Social y conceptos de recaudación conjunta que hubieran correspondido desde el inicio de la prestación de servicios del trabajador extranjero.`,
     prontoPago:
       'Distinta administración: la sanción de extranjería la resuelve la SUBDELEGACIÓN DEL GOBIERNO (en Cataluña, la Generalitat) y la RECAUDA HACIENDA (AEAT), no la TGSS. Por eso el pronto pago del orden social (RD 688/2021) NO opera aquí como en las sanciones de Seguridad Social.',
@@ -206,7 +206,7 @@ export const casosSanciones = [
     ],
     correcta: 'b',
     precepto:
-      'Art. 36.1 y 4 de la LO 4/2000 y arts. 63.1 y 64.1 del RD 557/2011. Una infracción por cada trabajador extranjero.',
+      'Art. 36.1 y 4 de la LO 4/2000 y arts. 73.1 y 74.1 del RD 1155/2024. Una infracción por cada trabajador extranjero.',
     calificacion: 'MUY GRAVE — art. 37.1 LISOS (TRLISOS), al tener residencia pero faltar la autorización de trabajo.',
     tipificacion: 'Art. 40.1.c) LISOS: grado mínimo 7.501 € (desde 1.10.2021; antes 6.251 €).',
     cuantia: `${eur(7501)} por cada trabajador (grado mínimo), MÁS el incremento del art. 48 de la Ley 62/2003: se añade la cuantía de las cuotas de Seguridad Social y conceptos de recaudación conjunta que hubieran correspondido desde el inicio de la prestación de servicios.`,
@@ -221,14 +221,14 @@ export const casosSanciones = [
     pregunta: '¿Cómo se sanciona?',
     opciones: [
       { k: 'a', t: 'Una sola infracción para los 3 contratos' },
-      { k: 'b', t: 'Una infracción por cada contrato (art. 40.1.b)' },
+      { k: 'b', t: 'Una infracción por cada contrato (art. 40.1.c bis)' },
       { k: 'c', t: 'No es sancionable' },
     ],
     correcta: 'b',
     precepto: 'Art. 15 ET (contratación temporal) en relación con el art. 7.2 LISOS.',
     calificacion: 'GRAVE — art. 7.2 LISOS. Una infracción POR CADA contrato.',
     tipificacion:
-      'Art. 40.1.b) LISOS (graves de relaciones laborales): grado mínimo 751–1.500 €, medio 1.501–3.750 €, máximo 3.751–7.500 € por contrato.',
+      'Art. 40.1.c bis) LISOS (cuantía propia de los arts. 7.2 y 7.14, entre otros): grado mínimo 1.000–2.000 €, medio 2.001–5.000 €, máximo 5.001–10.000 € por contrato.',
     cuantia: '3 contratos = 3 infracciones, cada una graduada por el art. 39.2 dentro de esos tramos.',
     prontoPago: 'Con pronto pago (−40 %) sobre cada multa pecuniaria, misma reducción del 40 %.',
     nota: 'Cuantías de relaciones laborales: verifica los importes vigentes (este caso no procede del manual de SS).',

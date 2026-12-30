@@ -1,14 +1,16 @@
+import { useState } from 'react'
 import { preparador } from '../data/sitio.js'
 
 /** Convierte una URL de YouTube normal en URL de embed, si hace falta. */
 function urlEmbed(url) {
   if (!url) return ''
   const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})/)
-  if (yt) return `https://www.youtube.com/embed/${yt[1]}`
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1`
   return url
 }
 
 export default function Preparador() {
+  const [verVideo, setVerVideo] = useState(false)
   const embed = urlEmbed(preparador.videoUrl)
 
   return (
@@ -73,11 +75,17 @@ export default function Preparador() {
             )}
 
             <div className="video">
-              {embed ? (
+              {embed && !verVideo ? (
+                <button type="button" className="contenido-externo" onClick={() => setVerVideo(true)}>
+                  <strong>▶ Ver el vídeo de presentación</strong>
+                  <span>Al pulsar se carga desde YouTube (Google), que puede usar cookies.</span>
+                </button>
+              ) : embed ? (
                 <iframe
                   src={embed}
                   title={`Vídeo de presentación de ${preparador.nombre}`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               ) : (

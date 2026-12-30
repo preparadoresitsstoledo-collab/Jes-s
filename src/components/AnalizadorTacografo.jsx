@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useId } from 'react'
 import { leerArchivoTarjeta } from '../lib/tacografo/ddd.js'
 import { agruparPorConductor } from '../lib/tacografo/conductores.js'
 import { analizar, heSegunMetodo, resumenInfracciones } from '../lib/tacografo/analisis.js'
@@ -331,8 +331,9 @@ export default function AnalizadorTacografo() {
               <h2>2. Conductor y periodo</h2>
               {conductores.length > 1 && (
                 <div className="campo">
-                  <label>Conductor ({conductores.length} detectados)</label>
+                  <label htmlFor="tacografo-conductor">Conductor ({conductores.length} detectados)</label>
                   <select
+                    id="tacografo-conductor"
                     className="tacografo__select"
                     value={conductor.clave}
                     onChange={(e) => {
@@ -355,8 +356,8 @@ export default function AnalizadorTacografo() {
               </p>
               <div className="campo-fila">
                 <div className="campo">
-                  <label>Desde</label>
-                  <input
+                  <label htmlFor="analizadortacografo-1">Desde</label>
+                  <input id="analizadortacografo-1"
                     type="date"
                     value={desde}
                     min={conductor.primerDia}
@@ -368,8 +369,8 @@ export default function AnalizadorTacografo() {
                   />
                 </div>
                 <div className="campo">
-                  <label>Hasta</label>
-                  <input
+                  <label htmlFor="analizadortacografo-2">Hasta</label>
+                  <input id="analizadortacografo-2"
                     type="date"
                     value={hasta}
                     min={conductor.primerDia}
@@ -411,29 +412,29 @@ export default function AnalizadorTacografo() {
                 <Numero etiqueta="Presencia máxima (h/semana, promedio mensual)" valor={cfg.presenciaMaxSemanal} onChange={(v) => setCfg({ presenciaMaxSemanal: v })} />
                 <Numero etiqueta="Aviso de esperas: disponibilidad diaria (h) · 0 = sin aviso" valor={cfg.umbralEsperaH} onChange={(v) => setCfg({ umbralEsperaH: v })} />
                 <div className="campo">
-                  <label>Periodo de referencia de la presencia (20 h/semana) · art. 10.5 RD 1561/1995</label>
-                  <select className="tacografo__select" value={cfg.mesesReferenciaPresencia === 2 ? 2 : 1} onChange={(e) => setCfg({ mesesReferenciaPresencia: Number(e.target.value) })}>
+                  <label htmlFor="analizadortacografo-3">Periodo de referencia de la presencia (20 h/semana) · art. 10.5 RD 1561/1995</label>
+                  <select id="analizadortacografo-3" className="tacografo__select" value={cfg.mesesReferenciaPresencia === 2 ? 2 : 1} onChange={(e) => setCfg({ mesesReferenciaPresencia: Number(e.target.value) })}>
                     <option value={1}>1 mes natural</option>
                     <option value={2}>2 meses (si lo amplía el convenio sectorial estatal)</option>
                   </select>
                 </div>
                 <div className="campo">
-                  <label>Periodo de referencia del promedio de 48 h · art. 10 bis.1 RD 1561/1995</label>
-                  <select className="tacografo__select" value={cfg.mesesReferencia === 6 ? 6 : 4} onChange={(e) => setCfg({ mesesReferencia: Number(e.target.value) })}>
+                  <label htmlFor="analizadortacografo-4">Periodo de referencia del promedio de 48 h · art. 10 bis.1 RD 1561/1995</label>
+                  <select id="analizadortacografo-4" className="tacografo__select" value={cfg.mesesReferencia === 6 ? 6 : 4} onChange={(e) => setCfg({ mesesReferencia: Number(e.target.value) })}>
                     <option value={4}>4 meses naturales consecutivos</option>
                     <option value={6}>6 meses (si lo amplía el convenio sectorial estatal)</option>
                   </select>
                 </div>
                 <div className="campo">
-                  <label>Franja nocturna (art. 36 ET)</label>
+                  <span className="campo__titulo">Franja nocturna (art. 36 ET)</span>
                   <div className="campo-fila">
-                    <input type="time" value={cfg.nocturnoInicio} onChange={(e) => setCfg({ nocturnoInicio: e.target.value || '22:00' })} />
-                    <input type="time" value={cfg.nocturnoFin} onChange={(e) => setCfg({ nocturnoFin: e.target.value || '06:00' })} />
+                    <input type="time" aria-label="Inicio de la franja nocturna" value={cfg.nocturnoInicio} onChange={(e) => setCfg({ nocturnoInicio: e.target.value || '22:00' })} />
+                    <input type="time" aria-label="Fin de la franja nocturna" value={cfg.nocturnoFin} onChange={(e) => setCfg({ nocturnoFin: e.target.value || '06:00' })} />
                   </div>
                 </div>
                 <div className="campo">
-                  <label>Hora del análisis</label>
-                  <select className="tacografo__select" value={cfg.zonaHoraria} onChange={(e) => setCfg({ zonaHoraria: e.target.value })}>
+                  <label htmlFor="analizadortacografo-5">Hora del análisis</label>
+                  <select id="analizadortacografo-5" className="tacografo__select" value={cfg.zonaHoraria} onChange={(e) => setCfg({ zonaHoraria: e.target.value })}>
                     <option value="Europe/Madrid">Hora peninsular (Europe/Madrid)</option>
                     <option value="Atlantic/Canary">Hora canaria (Atlantic/Canary)</option>
                     <option value="UTC">UTC (hora del tacógrafo)</option>
@@ -496,8 +497,9 @@ export default function AnalizadorTacografo() {
               <div className="tacografo__parametros">
                 {DATOS_EXPEDIENTE.map((d) => (
                   <div className="campo" key={d.id}>
-                    <label>{d.label}</label>
+                    <label htmlFor={`tacografo-exp-${d.id}`}>{d.label}</label>
                     <input
+                      id={`tacografo-exp-${d.id}`}
                       type="text"
                       value={expediente[d.id] || ''}
                       placeholder={d.placeholder || ''}
@@ -658,10 +660,12 @@ export default function AnalizadorTacografo() {
 }
 
 function Numero({ etiqueta, valor, onChange, paso = '1' }) {
+  const id = useId()
   return (
     <div className="campo">
-      <label>{etiqueta}</label>
+      <label htmlFor={id}>{etiqueta}</label>
       <input
+        id={id}
         type="number"
         step={paso}
         min="0"

@@ -21,15 +21,16 @@
  *          TRABAJADOR.
  *      Si en una misma actuación se detectan varias, cada sanción (ya
  *      graduada por el 39.2) se INCREMENTA en un porcentaje según el número
- *      de afectados (art. 39.2, último párrafo). El número NO sube por sí
+ *      de afectados (art. 40.1.e). El número NO sube por sí
  *      solo el grado de una única sanción.
  *   5. CUOTAS / recaudación (art. 22.3 grave; art. 23.1.b muy grave): la
  *      multa es un PORCENTAJE del importe no ingresado (art. 40.1). El
- *      importe es la BASE del porcentaje; el GRADO lo fijan los criterios
- *      del art. 39.2 (intencionalidad, fraude, ocultación…), no el importe.
+ *      GRADO lo fija la cuantía no ingresada (art. 39.2, párrafo segundo):
+ *      hasta 10.000 € mínimo; 10.001-25.000 € medio; más de 25.000 € máximo.
+ *      Con ocultación o falsedad, siempre máximo (párrafo tercero).
  *   6. No doble cómputo + motivación: lo que ya integra el tipo no vuelve a
  *      graduar (art. 39.5); el acta y la resolución deben explicitar los
- *      criterios; si no concurre ninguno → grado mínimo en su tramo inferior.
+ *      criterios (art. 39.6); si no concurre ninguno → grado mínimo en su tramo inferior.
  * ============================================================================
  */
 
@@ -37,7 +38,7 @@ export const marcoGraduacion = {
   grados:
     'Calificada la infracción (leve, grave o muy grave), la sanción se impone en uno de tres grados: mínimo, medio o máximo (art. 39.1 LISOS). El grado de UNA infracción se elige por los criterios del art. 39.2 (o del 39.3 en PRL).',
   noDobleComputo:
-    'Los criterios que ya forman parte de la descripción del tipo infractor (entre ellos, la intencionalidad y la negligencia cuando integran el tipo) no pueden volver a usarse para graduar: no se computan dos veces (art. 39.5 LISOS). Además, el acta y la resolución deben explicitar los criterios de graduación aplicados; si no concurre ninguno, la sanción se impone en grado mínimo, en su tramo inferior.',
+    'Los criterios que ya forman parte de la descripción del tipo infractor (entre ellos, la intencionalidad y la negligencia cuando integran el tipo) no pueden volver a usarse para graduar: no se computan dos veces (art. 39.5 LISOS). Además, conforme al art. 39.6, el acta y la resolución deben explicitar los criterios de graduación aplicados; si no concurre ninguno, la sanción se impone en grado mínimo, en su tramo inferior.',
   criteriosGenerales: [
     'Negligencia o intencionalidad del sujeto infractor (si no integran ya el tipo)',
     'Fraude o connivencia',
@@ -64,12 +65,12 @@ export const marcoGraduacion = {
     {
       titulo: 'Incremento porcentual por varios afectados',
       texto:
-        'Si en una misma actuación se detectan varias de esas infracciones, cada sanción —ya graduada por el 39.2— se incrementa en un porcentaje creciente según el número de afectados (art. 39.2, último párrafo).',
+        'Si en una misma actuación se detectan varias infracciones de los arts. 22.2, 22.7.a), 22.16 o 23.1.a), cada sanción —ya graduada por el 39.2— se incrementa un 20 % (dos afectados), 30 % (tres), 40 % (cuatro) o 50 % (cinco o más), conforme al art. 40.1.e). No se aplica a la contratación temporal del art. 7.2.',
     },
     {
       titulo: 'Cuotas: porcentaje sobre la deuda (art. 40.1)',
       texto:
-        'En impago de cuotas (art. 22.3 grave; art. 23.1.b muy grave) la multa es un porcentaje del importe no ingresado. El importe es la BASE; el GRADO (mínimo/medio/máximo) lo fijan los criterios del art. 39.2, no la cuantía en sí.',
+        'En impago de cuotas (art. 22.3 grave; art. 23.1.b muy grave) la multa es un porcentaje del importe no ingresado. El GRADO lo fija la cuantía no ingresada, con recargos e intereses (art. 39.2): mínimo hasta 10.000 €, medio de 10.001 a 25.000 € y máximo por encima de 25.000 €. Si hubo ocultación o falsedad de datos, siempre grado máximo.',
     },
   ],
 }
@@ -90,7 +91,7 @@ export const casosGraduacion = [
       'Perjuicio escaso',
     ],
     explicacion:
-      'Al no concurrir ninguna circunstancia agravante del art. 39.2, la sanción se impone en grado mínimo en su tramo inferior (art. 39.5). El número de contratos no sube el grado: determina cuántas infracciones hay.',
+      'Al no concurrir ninguna circunstancia agravante del art. 39.2, la sanción se impone en grado mínimo en su tramo inferior (art. 39.6). El número de contratos no sube el grado: determina cuántas infracciones hay.',
   },
   {
     materia: 'Relaciones laborales · registro de jornada',
@@ -145,27 +146,27 @@ export const casosGraduacion = [
       'Un solo trabajador afectado, sin antecedentes',
     ],
     explicacion:
-      'Criterios del art. 39.3: baja peligrosidad y ausencia de daños, sin agravantes → grado mínimo en su tramo inferior (art. 39.5).',
+      'Criterios del art. 39.3: baja peligrosidad y ausencia de daños, sin agravantes → grado mínimo en su tramo inferior (art. 39.6).',
   },
   {
     materia: 'Seguridad Social · cuotas',
     descripcion:
-      'Falta de ingreso de cuotas en plazo (art. 22.3, grave) que la empresa regulariza tras el requerimiento, sin ocultación ni fraude. La deuda es elevada.',
+      'Falta de ingreso de cuotas en plazo (art. 22.3, grave) que la empresa regulariza tras el requerimiento, sin ocultación ni fraude. La cuantía no ingresada, con recargos e intereses, es de 8.000 €.',
     grado: 'minimo',
-    peculiaridad: 'Cuotas → la multa es un % del importe (art. 40.1); el GRADO lo marca el 39.2',
-    criterios: ['Ausencia de fraude u ocultación', 'Conducta no obstructiva (regulariza)'],
+    peculiaridad: 'Cuotas → la multa es un % del importe (art. 40.1.d); el GRADO, la cuantía o la ocultación (art. 39.2)',
+    criterios: ['Cuantía no ingresada: no supera 10.000 € (art. 39.2)', 'Ausencia de ocultación o falsedad'],
     explicacion:
-      'Aunque la deuda sea alta, el importe es solo la BASE del porcentaje (art. 40.1). Como no concurren agravantes del art. 39.2, el grado es mínimo → multa del 50–65 % de lo no ingresado.',
+      'En el art. 22.3 el grado lo marca la cuantía no ingresada (art. 39.2, párrafo segundo): hasta 10.000 €, grado mínimo → multa del 50–65 % de lo no ingresado (art. 40.1.d). Con más de 25.000 € habría sido grado máximo.',
   },
   {
     materia: 'Seguridad Social · cuotas',
     descripcion:
       'Impago de cuotas (art. 22.3, grave) con ocultación deliberada de trabajadores y datos a la Inspección para eludir el pago; descubierto en la actuación y sin regularizar.',
     grado: 'maximo',
-    peculiaridad: 'Cuotas → la multa es un % del importe (art. 40.1); el GRADO lo marca el 39.2',
+    peculiaridad: 'Cuotas → la multa es un % del importe (art. 40.1.d); el GRADO, la cuantía o la ocultación (art. 39.2)',
     criterios: ['Fraude y ocultación', 'Conducta obstructiva', 'Intencionalidad no integrada en el tipo'],
     explicacion:
-      'El grado lo determina la concurrencia de fraude/ocultación (art. 39.2), no la cuantía. Con esas agravantes → grado máximo → multa del 80,01–100 % de lo no ingresado (art. 40.1).',
+      'Cuando se cotiza de menos mediante ocultación o falsedad, el art. 39.2 (párrafo tercero) impone el grado máximo cualquiera que sea la cantidad → multa del 80,01–100 % de lo no ingresado (art. 40.1.d).',
   },
   {
     materia: 'Seguridad Social · alta',
@@ -185,7 +186,7 @@ export const casosGraduacion = [
     peculiaridad: 'Son 4 infracciones (una por trabajador) + incremento porcentual por varios afectados',
     criterios: ['Fraude y ocultación (art. 39.2)', 'Conducta obstructiva'],
     explicacion:
-      'No es una sanción que sube de grado por ser 4: son 4 infracciones (art. 22.2), cada una graduada por el 39.2. Aquí el fraude/ocultación lleva cada una al grado máximo, y además cada sanción se incrementa en un porcentaje por el número de afectados (art. 39.2, último párrafo).',
+      'No es una sanción que sube de grado por ser 4: son 4 infracciones (art. 22.2), cada una graduada por el 39.2. Aquí el fraude/ocultación lleva cada una al grado máximo, y además cada sanción se incrementa en un porcentaje por el número de afectados: el 40 % al ser cuatro (art. 40.1.e), con el límite de 12.000 € por infracción.',
   },
   {
     materia: 'Seguridad Social · prestaciones',
@@ -210,7 +211,7 @@ export const casosGraduacion = [
  */
 export const criterioTecnicoGraduacion =
   'La graduación no es discrecional: el art. 39.2 (criterios generales), el art. 39.3 ' +
-  '(criterios específicos de PRL) y el art. 39.5 TRLISOS exigen motivar en el acta y en la ' +
+  '(criterios específicos de PRL) y el art. 39.6 TRLISOS exigen motivar en el acta y en la ' +
   'resolución qué criterios concretos llevan a fijar el grado mínimo, medio o máximo. Un mismo ' +
   'elemento no puede valorarse dos veces (prohibición de doble cómputo): lo que ya integra el ' +
   'tipo infractor no sirve, además, para agravar. Si no concurre ningún criterio de graduación, ' +
@@ -225,8 +226,8 @@ export const jurisprudencia = [
     referencia: 'RDLeg 5/2000, de 4 de agosto (TRLISOS), art. 39',
     resumen:
       'Fija los grados (mínimo, medio, máximo), los criterios generales (39.2), los criterios ' +
-      'específicos de PRL (39.3), las reglas de cuantía/recaudación (39.4) y la prohibición de ' +
-      'doble cómputo con el deber de motivar la graduación (39.5).',
+      'específicos de PRL (39.3), los de cooperativas (39.4), la prohibición de ' +
+      'doble cómputo (39.5) y el deber de motivar la graduación (39.6).',
     enlaces: [
       { texto: 'BOE — TRLISOS (texto consolidado)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060' },
     ],

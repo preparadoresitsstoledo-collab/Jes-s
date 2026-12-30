@@ -5,7 +5,8 @@
 // ⚠️ Estimación orientativa. No sustituye el asesoramiento jurídico. Prevalecen
 // los pactos individuales o de convenio y las cuantías fijadas judicialmente.
 
-const FECHA_REFORMA = new Date(2012, 1, 12) // 12/02/2012 (Ley 3/2012)
+const FECHA_REFORMA = new Date('2012-02-12') // Ley 3/2012 (misma zona, UTC, que las fechas del formulario)
+const DIA = 86400000
 const TOPE_720 = 720 // 24 mensualidades (días)
 const TOPE_1260 = 1260 // 42 mensualidades (días)
 
@@ -29,6 +30,17 @@ function diasEntre(desde, hasta) {
   return Math.max(0, Math.round((hasta.getTime() - desde.getTime()) / 86400000))
 }
 
+// Meses de servicio, ambos días incluidos. La fracción de mes cuenta como mes completo
+// (prorrateo por meses del art. 56.1 ET; STS de 31/10/2007 y 20/06/2012).
+export function mesesServicio(inicio, fin) {
+  const hasta = new Date(fin.getTime() + DIA)
+  let meses = (hasta.getUTCFullYear() - inicio.getUTCFullYear()) * 12 + hasta.getUTCMonth() - inicio.getUTCMonth()
+  const ultimoDia = new Date(Date.UTC(hasta.getUTCFullYear(), hasta.getUTCMonth() + 1, 0)).getUTCDate()
+  const aniversario = Math.min(inicio.getUTCDate(), ultimoDia)
+  if (hasta.getUTCDate() > aniversario) meses += 1
+  return Math.max(0, meses)
+}
+
 function descomponerAntiguedad(inicio, fin) {
   let años = fin.getFullYear() - inicio.getFullYear()
   let meses = fin.getMonth() - inicio.getMonth()
@@ -49,7 +61,8 @@ function descomponerAntiguedad(inicio, fin) {
  * Cada causa lleva su base legal, descripción y una nota, además del régimen
  * de cálculo:
  *   - calculo: 'improcedente' (33/45 días, tope 24/42 mens.),
- *              'dias' (modulo días/año con topeMens opcional),
+ *              'dias' (modulo días/año con topeMens opcional; porMeses si la norma
+ *              ordena prorratear por meses los periodos inferiores al año),
  *              'deportista' (mínimo 2 mensualidades/año),
  *              'ninguna' (sin indemnización tasada).
  */
@@ -80,6 +93,7 @@ export const RELACIONES = [
         calculo: 'dias',
         modulo: 20,
         topeMens: 12,
+        porMeses: true,
       },
       {
         id: 'fuerzaMayor',
@@ -91,6 +105,7 @@ export const RELACIONES = [
         calculo: 'dias',
         modulo: 20,
         topeMens: 12,
+        porMeses: true,
       },
       {
         id: 'movilidad',
@@ -102,6 +117,7 @@ export const RELACIONES = [
         calculo: 'dias',
         modulo: 20,
         topeMens: 12,
+        porMeses: true,
       },
       {
         id: 'msct',
@@ -113,6 +129,7 @@ export const RELACIONES = [
         calculo: 'dias',
         modulo: 20,
         topeMens: 9,
+        porMeses: true,
       },
       {
         id: 'art50',
@@ -179,11 +196,11 @@ export const RELACIONES = [
         nombre: 'Extinción por voluntad del alto directivo (incumplimiento empresarial)',
         baseLegal: 'Art. 10.3 RD 1382/1985',
         descripcion:
-          'Extinción por voluntad del directivo fundada en incumplimientos graves del empresario. Se aplican las cuantías del despido improcedente: 20 días por año, tope 12 mensualidades.',
-        nota: null,
+          'Extinción por voluntad del directivo por las causas del art. 10.3. A falta de pacto, se aplican las cuantías del desistimiento del empresario (art. 11.1): 7 días de salario en metálico por año, con el límite de 6 mensualidades.',
+        nota: 'Prevalece la indemnización pactada en el contrato.',
         calculo: 'dias',
-        modulo: 20,
-        topeMens: 12,
+        modulo: 7,
+        topeMens: 6,
       },
     ],
   },
@@ -195,12 +212,12 @@ export const RELACIONES = [
       'Relación laboral especial del art. 2.1.b) ET. Servicios prestados en el ámbito del hogar familiar.',
     causas: [
       {
-        id: 'desistimiento',
-        nombre: 'Desistimiento del empleador',
-        baseLegal: 'Art. 11.2 RD 1620/2011',
+        id: 'causaJustificada',
+        nombre: 'Extinción por causa justificada (art. 11.2)',
+        baseLegal: 'Art. 11.2 RD 1620/2011 (redacción del RD-ley 16/2022)',
         descripcion:
-          'El empleador puede desistir con preaviso y comunicación escrita. Indemnización de 12 días de salario por año, con el límite de 6 mensualidades.',
-        nota: 'Materia en evolución tras la STJUE de 24/02/2022 y el RD-ley 16/2022; conviene verificar la doctrina vigente para el caso concreto.',
+          'Disminución de ingresos o aumento de gastos de la unidad familiar, modificación sustancial de sus necesidades o pérdida de confianza fundada en el comportamiento de la persona trabajadora. Indemnización de 12 días de salario por año, con el límite de 6 mensualidades.',
+        nota: 'El desistimiento del empleador se suprimió el 09/09/2022. Si falta la comunicación escrita o no se pone a disposición la indemnización, se presume que se ha optado por el despido del Estatuto de los Trabajadores (art. 11.3).',
         calculo: 'dias',
         modulo: 12,
         topeMens: 6,
@@ -208,13 +225,14 @@ export const RELACIONES = [
       {
         id: 'improcedente',
         nombre: 'Despido improcedente',
-        baseLegal: 'Art. 11.3 RD 1620/2011 (tras STJUE C-389/20 y reforma de 2022)',
+        baseLegal: 'Art. 11.1 RD 1620/2011, en relación con el art. 56.1 ET',
         descripcion:
-          'Cuando el despido se declara improcedente y no hay readmisión, la indemnización es de 20 días de salario por año, con el límite de 12 mensualidades.',
-        nota: null,
+          'Desde el RD-ley 16/2022 el RD 1620/2011 no fija una cuantía propia y se aplica la normativa laboral común: 33 días de salario por año, con el límite de 24 mensualidades.',
+        nota: 'Para extinciones anteriores al 09/09/2022, o por la antigüedad anterior a esa fecha, verifica el régimen aplicable (la redacción anterior fijaba 20 días por año y 12 mensualidades).',
         calculo: 'dias',
-        modulo: 20,
-        topeMens: 12,
+        modulo: 33,
+        topeMens: 24,
+        porMeses: true,
       },
     ],
   },
@@ -257,10 +275,11 @@ export const RELACIONES = [
         nombre: 'Fin de contrato de duración determinada',
         baseLegal: 'Art. 10.2 RD 1435/1985',
         descripcion:
-          'A la extinción del contrato de duración determinada, el artista tiene derecho a la indemnización que se pacte en convenio o, en su defecto, a 7 días de salario por año de servicio.',
-        nota: null,
+          'A la finalización del contrato artístico de duración determinada, 12 días de salario por año de servicio o la cuantía superior fijada en convenio o contrato. Si la duración, con sus prórrogas, supera 18 meses, el mínimo es de 20 días por año.',
+        nota: 'El RD 607/2026, de 22 de julio (BOE de 25/07/2026), sustituirá al RD 1435/1985 cuando entre en vigor, a los diez meses de su publicación, y mantiene estas cuantías (art. 8.2).',
         calculo: 'dias',
-        modulo: 7,
+        modulo: 12,
+        moduloLargo: { meses: 18, modulo: 20 },
         topeMens: null,
       },
       {
@@ -326,6 +345,7 @@ export const RELACIONES = [
         calculo: 'dias',
         modulo: 20,
         topeMens: 12,
+        porMeses: true,
       },
       {
         id: 'temporal',
@@ -497,7 +517,7 @@ export function calcularIndemnizacion(datos) {
   }
 
   if (causa.calculo === 'deportista') {
-    const importe = 2 * salarioMensual * añosServicio
+    const importe = (2 * salarioMensual * mesesServicio(inicio, fin)) / 12
     const dias = importe / salarioDiario
     return {
       ...base,
@@ -510,7 +530,10 @@ export function calcularIndemnizacion(datos) {
   }
 
   if (causa.calculo === 'dias') {
-    let dias = causa.modulo * añosServicio
+    const meses = mesesServicio(inicio, fin)
+    const largo = causa.moduloLargo && meses > causa.moduloLargo.meses
+    const modulo = largo ? causa.moduloLargo.modulo : causa.modulo
+    let dias = causa.porMeses ? (modulo * meses) / 12 : modulo * añosServicio
     let topeAplicado = null
     let importe = dias * salarioDiario
     if (causa.topeMens != null) {
@@ -527,7 +550,7 @@ export function calcularIndemnizacion(datos) {
       diasIndemnizacion: dias,
       importe,
       topeAplicado,
-      desglose: [{ etiqueta: `${causa.modulo} días/año`, dias }],
+      desglose: [{ etiqueta: `${modulo} días/año${causa.porMeses ? ` (${meses} meses)` : ''}`, dias }],
     }
   }
 
@@ -535,16 +558,19 @@ export function calcularIndemnizacion(datos) {
   const desglose = []
   let diasAntes = 0
   let diasDespues = 0
-  if (fin <= FECHA_REFORMA) {
-    diasAntes = 45 * (diasEntre(inicio, fin) / 365)
-  } else if (inicio >= FECHA_REFORMA) {
-    diasDespues = 33 * (diasEntre(inicio, fin) / 365)
-  } else {
-    diasAntes = 45 * (diasEntre(inicio, FECHA_REFORMA) / 365)
-    diasDespues = 33 * (diasEntre(FECHA_REFORMA, fin) / 365)
+  let mesesAntes = 0
+  let mesesDespues = 0
+  if (fin < FECHA_REFORMA) mesesAntes = mesesServicio(inicio, fin)
+  else if (inicio >= FECHA_REFORMA) mesesDespues = mesesServicio(inicio, fin)
+  else {
+    mesesAntes = mesesServicio(inicio, new Date(FECHA_REFORMA.getTime() - DIA))
+    mesesDespues = mesesServicio(FECHA_REFORMA, fin)
   }
-  if (diasAntes > 0) desglose.push({ etiqueta: '45 días/año (hasta 12-02-2012)', dias: diasAntes })
-  if (diasDespues > 0) desglose.push({ etiqueta: '33 días/año (desde 12-02-2012)', dias: diasDespues })
+  diasAntes = (45 * mesesAntes) / 12
+  diasDespues = (33 * mesesDespues) / 12
+  if (diasAntes > 0) desglose.push({ etiqueta: `45 días/año hasta el 11/02/2012 (${mesesAntes} meses)`, dias: diasAntes })
+  if (diasDespues > 0)
+    desglose.push({ etiqueta: `33 días/año${mesesAntes ? ' desde el 12/02/2012' : ''} (${mesesDespues} meses)`, dias: diasDespues })
 
   let dias = diasAntes + diasDespues
   let topeAplicado = null

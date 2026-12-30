@@ -22,9 +22,25 @@ function avisoAutoria() {
   }
 }
 
+// Política de contenido: la misma de public/.htaccess, incluida también en la página
+// por si el servidor no envía las cabeceras. Si se añade un servicio externo, hay
+// que autorizarlo en los dos sitios.
+function politicaContenido() {
+  const linea = fs.readFileSync(new URL('./public/.htaccess', import.meta.url), 'utf8').match(/Content-Security-Policy "([^"]+)"/)
+  if (!linea) throw new Error('Falta Content-Security-Policy en public/.htaccess')
+  const csp = linea[1].replace(/; frame-ancestors [^;]+/, '') // no se admite en <meta>
+  return {
+    name: 'politica-contenido',
+    apply: 'build',
+    transformIndexHtml: () => [
+      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: csp }, injectTo: 'head-prepend' },
+    ],
+  }
+}
+
 // https://vitejs.dev/config/
 // base: './' permite desplegar en GitHub Pages o cualquier subcarpeta sin reconfigurar.
 export default defineConfig({
-  plugins: [react(), avisoAutoria()],
+  plugins: [react(), avisoAutoria(), politicaContenido()],
   base: './',
 })

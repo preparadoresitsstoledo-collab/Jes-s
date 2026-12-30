@@ -14,6 +14,7 @@ export const ESTADOS = {
   pendiente: { etiqueta: 'Sin revisar', color: 'gris' },
   conforme: { etiqueta: 'Conforme', color: 'verde' },
   vulneracion: { etiqueta: 'Restricción o vulneración', color: 'rojo' },
+  revisar: { etiqueta: 'Por revisar', color: 'ambar' },
   no_regula: { etiqueta: 'No se regula (remisión a la ley)', color: 'ambar' },
   remision: { etiqueta: 'Remisión expresa al ET', color: 'azul' },
   na: { etiqueta: 'No aplica', color: 'gris' },

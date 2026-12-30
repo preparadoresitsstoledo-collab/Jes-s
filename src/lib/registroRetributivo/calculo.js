@@ -30,7 +30,9 @@ export function aNumero(v) {
   if (typeof v === 'number') return Number.isFinite(v) ? v : 0
   if (typeof v === 'object' && v !== null && 'result' in v) return aNumero(v.result)
   let s = String(v).trim().replace(/\s|€/g, '')
-  if (/,\d{1,2}$/.test(s) || (s.includes(',') && !s.includes('.'))) s = s.replace(/\./g, '').replace(',', '.')
+  // «22.000» o «1.250.000» sin decimales: el punto es separador de miles
+  if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '')
+  else if (/,\d{1,2}$/.test(s) || (s.includes(',') && !s.includes('.'))) s = s.replace(/\./g, '').replace(',', '.')
   else s = s.replace(/,/g, '')
   const n = Number(s)
   return Number.isFinite(n) ? n : 0

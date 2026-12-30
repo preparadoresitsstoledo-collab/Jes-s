@@ -156,12 +156,12 @@ export default function AnalizadorConvenios() {
       estado: estados[it.id],
       nota: notas[it.id] || '',
     }))
-    const hayVulneraciones = revisados.some((it) => estados[it.id] === 'vulneracion')
+    const hayVulneraciones = revisados.some((it) => ['vulneracion', 'revisar'].includes(estados[it.id]))
     const observaciones = revisados
-      .filter((it) => estados[it.id] === 'vulneracion' || estados[it.id] === 'no_regula')
+      .filter((it) => ['vulneracion', 'revisar', 'no_regula'].includes(estados[it.id]))
       .map((it) => ({
         fundamento: it.fundamento,
-        nota: notas[it.id] || it.etiqueta,
+        nota: `${estados[it.id] === 'revisar' ? 'Por revisar: ' : ''}${notas[it.id] || it.etiqueta}`,
         articulo: it.articulo ? ARTICULOS[it.articulo] : null,
       }))
     return { filasCuadro, hayVulneraciones, observaciones }
@@ -215,7 +215,7 @@ export default function AnalizadorConvenios() {
   }
 
   const resumen = useMemo(() => {
-    const r = { conforme: 0, vulneracion: 0, no_regula: 0, remision: 0, na: 0 }
+    const r = { conforme: 0, vulneracion: 0, revisar: 0, no_regula: 0, remision: 0, na: 0 }
     TODOS_LOS_ITEMS.forEach((it) => {
       const e = estados[it.id]
       if (e && r[e] !== undefined) r[e] += 1
@@ -246,8 +246,8 @@ export default function AnalizadorConvenios() {
         <section className="analizador__panel no-impresion">
           <h2>1. Datos de la revisión</h2>
           <div className="campo">
-            <label>Encabezado del documento (opcional)</label>
-            <input
+            <label htmlFor="analizadorconvenios-1">Encabezado del documento (opcional)</label>
+            <input id="analizadorconvenios-1"
               type="text"
               value={cabecera.encabezado}
               onChange={(e) => actualizarCabecera('encabezado', e.target.value)}
@@ -255,8 +255,8 @@ export default function AnalizadorConvenios() {
             />
           </div>
           <div className="campo">
-            <label>Nombre del convenio</label>
-            <input
+            <label htmlFor="analizadorconvenios-2">Nombre del convenio</label>
+            <input id="analizadorconvenios-2"
               type="text"
               value={nombreConvenio}
               onChange={(e) => setNombreConvenio(e.target.value)}
@@ -265,12 +265,12 @@ export default function AnalizadorConvenios() {
           </div>
           <div className="campo-fila">
             <div className="campo">
-              <label>Fecha</label>
-              <input type="text" value={fecha} onChange={(e) => setFecha(e.target.value)} />
+              <label htmlFor="analizadorconvenios-3">Fecha</label>
+              <input id="analizadorconvenios-3" type="text" value={fecha} onChange={(e) => setFecha(e.target.value)} />
             </div>
             <div className="campo">
-              <label>SMI vigente (€/mes)</label>
-              <input
+              <label htmlFor="analizadorconvenios-4">SMI vigente (€/mes)</label>
+              <input id="analizadorconvenios-4"
                 type="number"
                 value={smiMensual}
                 onChange={(e) => setSmiMensual(Number(e.target.value))}
@@ -278,8 +278,8 @@ export default function AnalizadorConvenios() {
             </div>
           </div>
           <div className="campo">
-            <label>Revisado por (opcional)</label>
-            <input
+            <label htmlFor="analizadorconvenios-5">Revisado por (opcional)</label>
+            <input id="analizadorconvenios-5"
               type="text"
               value={cabecera.autor}
               onChange={(e) => actualizarCabecera('autor', e.target.value)}
@@ -317,6 +317,7 @@ export default function AnalizadorConvenios() {
           {ocrProgreso && <p className="analizador__ocr-progreso">⏳ {ocrProgreso}</p>}
           <textarea
             className="analizador__texto"
+            aria-label="Texto del convenio"
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             placeholder="Pega aquí el articulado del convenio colectivo…"
@@ -368,6 +369,7 @@ export default function AnalizadorConvenios() {
                     </div>
                     <div className="cuadro__controles">
                       <select
+                        aria-label={`Valoración: ${it.etiqueta}`}
                         className={colorClase(ESTADOS[estado].color)}
                         value={estado}
                         onChange={(e) =>
@@ -383,6 +385,7 @@ export default function AnalizadorConvenios() {
                       <input
                         type="text"
                         className="cuadro__nota"
+                        aria-label={`Observación: ${it.etiqueta}`}
                         placeholder="Observación…"
                         value={notas[it.id] || ''}
                         onChange={(e) => setNotas((p) => ({ ...p, [it.id]: e.target.value }))}

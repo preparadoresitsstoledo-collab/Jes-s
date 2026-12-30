@@ -33,7 +33,7 @@ export const ARTICULOS = {
   da10: {
     titulo: 'Disposición adicional 10ª ET. Cláusulas de jubilación forzosa',
     texto:
-      'Los convenios colectivos podrán establecer cláusulas que posibiliten la extinción del contrato por el cumplimiento de una edad igual o superior a 68 años, siempre que: a) la persona trabajadora reúna los requisitos para tener derecho al 100 % de la pensión ordinaria de jubilación contributiva; y b) la medida se vincule, como objetivo de política de empleo, al relevo generacional mediante contratación indefinida y a tiempo completo de, al menos, un nuevo trabajador.',
+      'Los convenios colectivos podrán establecer cláusulas que posibiliten la extinción del contrato por el cumplimiento de una edad igual o superior a 68 años, siempre que: a) la persona trabajadora reúna los requisitos para tener derecho al 100 % de la pensión ordinaria de jubilación contributiva; y b) la medida se vincule, como objetivo de política de empleo, al relevo generacional mediante contratación indefinida y a tiempo completo de, al menos, un nuevo trabajador. Excepcionalmente (apartado 2), el límite puede rebajarse hasta la edad ordinaria de jubilación si la tasa de ocupación de mujeres en la actividad (CNAE) es inferior al 20 % y cada extinción lleva aparejada la contratación indefinida y a tiempo completo de, al menos, una mujer.',
   },
   et383: {
     titulo: 'Artículo 38.3 ET. Vacaciones e incapacidad temporal',

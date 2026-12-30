@@ -18,6 +18,7 @@ export function aNumero(v) {
   let s = String(v).trim().replace(/[€\s]/g, '')
   if (!s) return null
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.')
+  else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '') // «1.800»: miles
   const n = Number(s)
   return Number.isFinite(n) ? n : null
 }
